@@ -1,0 +1,41 @@
+{
+  "name": "@27group/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "27 Group AI — Core API Backend",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "express": "^4.19.0",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "zod": "^3.23.0",
+    "winston": "^3.13.0",
+    "openai": "^4.47.0",
+    "@sendgrid/mail": "^8.1.0",
+    "twilio": "^5.2.0",
+    "dotenv": "^16.4.0",
+    "compression": "^1.7.4",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/compression": "^1.7.5",
+    "@types/uuid": "^9.0.8",
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.0",
+    "tsx": "^4.10.0",
+    "@27group/shared-types": "workspace:*"
+  }
+}

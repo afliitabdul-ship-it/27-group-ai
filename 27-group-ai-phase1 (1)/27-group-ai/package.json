@@ -1,0 +1,30 @@
+{
+  "name": "27-group-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "27 Group AI — Centralized AI Operating System",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "api:dev": "turbo run dev --filter=@27group/api",
+    "dashboard:dev": "turbo run dev --filter=@27group/dashboard",
+    "db:migrate": "supabase db push",
+    "db:types": "supabase gen types typescript --local > packages/shared-types/src/database.types.ts"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "prettier": "^3.2.0",
+    "@types/node": "^20.12.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

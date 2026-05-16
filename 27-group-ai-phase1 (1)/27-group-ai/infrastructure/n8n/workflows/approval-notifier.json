@@ -1,0 +1,92 @@
+{
+  "name": "27 Group AI — Approval Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "approval-created",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook: Approval Created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"risk_level\"]}}",
+              "operation": "equals",
+              "value2": "critical"
+            }
+          ]
+        }
+      },
+      "id": "check-risk",
+      "name": "Is Critical Risk?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@27group.ai",
+        "toEmail": "={{$json[\"approver_email\"]}}",
+        "subject": "🚨 CRITICAL Approval Required: ={{$json[\"title\"]}}",
+        "text": "A CRITICAL action requires your immediate approval.\n\nTitle: ={{$json[\"title\"]}}\nDescription: ={{$json[\"description\"]}}\nRisk Level: ={{$json[\"risk_level\"]}}\n\nReview at: ={{$json[\"dashboard_url\"]}}/approvals/={{$json[\"approval_id\"]}}\n\nThis approval expires in 2 hours.",
+        "options": {}
+      },
+      "id": "send-critical-email",
+      "name": "Send Critical Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [680, 180]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@27group.ai",
+        "toEmail": "={{$json[\"approver_email\"]}}",
+        "subject": "⏳ Approval Required: ={{$json[\"title\"]}}",
+        "text": "An action requires your approval.\n\nTitle: ={{$json[\"title\"]}}\nDescription: ={{$json[\"description\"]}}\nRisk Level: ={{$json[\"risk_level\"]}}\n\nReview at: ={{$json[\"dashboard_url\"]}}/approvals/={{$json[\"approval_id\"]}}\n\nThis approval expires in ={{$json[\"sla_hours\"]}} hours.",
+        "options": {}
+      },
+      "id": "send-standard-email",
+      "name": "Send Standard Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [680, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"received\": true }"
+      },
+      "id": "respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook: Approval Created": {
+      "main": [[{ "node": "Is Critical Risk?", "type": "main", "index": 0 }]]
+    },
+    "Is Critical Risk?": {
+      "main": [
+        [{ "node": "Send Critical Email", "type": "main", "index": 0 }],
+        [{ "node": "Send Standard Email", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send Critical Email": {
+      "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+    },
+    "Send Standard Email": {
+      "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+    }
+  }
+}
